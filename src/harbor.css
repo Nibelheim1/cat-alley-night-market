@@ -1,0 +1,31 @@
+/* 进度管理。复用现有夜市悬浮弹层、按钮与资源插画。 */
+.harbor .harbor-art{position:relative;width:min(46cqw,25cqh);aspect-ratio:1.55;margin:2.6cqh auto 0;filter:drop-shadow(0 1.5cqw 1cqw #03183b9e)}
+.harbor-art .item{position:absolute;width:63%;left:0;top:1%;rotate:-9deg}
+.harbor-art .kitty{position:absolute;width:57%;bottom:0;right:0;rotate:6deg;transform-origin:50% 94%;animation:breath 3s infinite alternate}
+.harbor .solo{width:min(31cqw,16cqh)}
+.harbor-summary{position:relative;display:flex;flex-direction:column;align-items:center;gap:.55cqh;margin-top:2.4cqh;font-size:4.1cqw;line-height:1.4;font-variant-numeric:tabular-nums}
+.harbor-summary strong{font-size:4.75cqw;letter-spacing:.06em;color:#ffde79}
+.harbor-summary small{color:#c5f4ff}
+.harbor-summary+.harbor-summary{padding-top:2.6cqh}
+.harbor-summary+.harbor-summary:before{content:"";position:absolute;inset:0 -6% auto;height:2px;background:linear-gradient(90deg,transparent,#a6ecff8c,transparent)}
+.harbor-summary+.harbor-summary strong{color:#96fcda}
+.harbor-values,.harbor-actions{display:flex;align-items:center;justify-content:center}
+.harbor-values{gap:.55cqw;font-size:3.85cqw}
+.harbor-values .item{width:6.8cqw;filter:drop-shadow(0 .4cqw .4cqw #091e4caf)}
+.harbor-values .item+.item,.harbor-values span{margin-left:3.2cqw}
+.harbor-values span{color:#ffdc78}
+.harbor-actions{gap:3.4cqw;margin:2.9cqh 0 .7cqh}
+.harbor-actions .cta,.harbor-actions .alt-action{min-width:37.5cqw;min-height:12.4cqw;font-size:4.5cqw;padding-inline:4cqw}
+.harbor .harbor-options{margin:1cqh auto 0}
+.harbor-options+.caption{margin-top:.2cqh;max-width:78cqw;line-height:1.45}
+.harbor .harbor-text{display:block;resize:none;appearance:none;margin-top:2.5cqh;width:78cqw;height:11.7cqh;padding:2.7cqw 3.5cqw;background:#041c37a3;box-shadow:inset 0 .65cqw 1.2cqw #00182c82,0 .24cqw 0 #c2f5ff55;border:0;border-radius:3.4cqw;font:400 max(16px,3.5cqw)/1.45 ui-monospace,monospace;color:#fbfbef;user-select:text;-webkit-user-select:text;-webkit-touch-callout:default;word-break:break-all;overscroll-behavior:contain}
+.harbor .harbor-text:focus{outline:2px solid #b2eeff;outline-offset:.5cqw}
+.harbor .harbor-text::placeholder{color:#b8cedf}
+.harbor .under{margin-top:1.3cqh}
+@container (min-aspect-ratio:53/100){
+ .harbor .harbor-art{width:30cqw;margin-top:1.5cqh}
+ .harbor-summary{margin-top:1.6cqh;font-size:3.8cqw}
+ .harbor-summary strong{font-size:4.2cqw}
+ .harbor-actions{margin-top:2.3cqh}
+ .harbor .under{margin-top:.8cqh}
+}

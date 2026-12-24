@@ -1,0 +1,50 @@
+/* 手机竖屏的舞台已盖住外层背景，不再提交第二层全屏高斯模糊。 */
+@media (max-aspect-ratio:61/100) and (max-width:630px){
+  #world{display:none}
+  #game{box-shadow:none}
+}
+#game.suspended *,#game.suspended *::before,#game.suspended *::after,
+#game.layered #screen *,#game.layered #screen *::before,#game.layered #screen *::after{animation-play-state:paused!important}
+.lean #world{background:#102953;filter:none}
+.lean #game .shade{backdrop-filter:none;-webkit-backdrop-filter:none;background:radial-gradient(ellipse at 50% 40%,#0c4163eb,#081737f8 83%)}
+.lean .dust i:nth-child(n+8){display:none}
+.lean .hollow .kitty,.lean .fly .body,.lean .piece .body,.lean .piece .arrow{filter:none}
+.lean .street .river{animation:none}
+
+/* 宿主会叠加右上角菜单。保留整块空位，勿让系统控件压住设置、暂停和倒计时。 */
+.tap-host #screen,.tap-host #overlay{
+  --safeT:max(1.7cqh,env(safe-area-inset-top,0px),var(--tap-top,0px));
+  --safeB:max(1.7cqh,env(safe-area-inset-bottom,0px),var(--tap-bottom,0px));
+  --menu-zone:max(27cqw,106px);
+}
+.tap-host #overlay{--safeT:max(1.7cqh,calc(max(env(safe-area-inset-top,0px),var(--tap-top,0px)) + 46px))}
+.tap-host .street .skybar{left:4.6%;right:var(--menu-zone)}
+.tap-host .street .skybar .purse{gap:3.3cqw}
+.tap-host .street .skybar .purse>span,.tap-host .street .skybar .open-book{
+  font-size:3.32cqw;min-width:13.5cqw;padding:0 1.9cqw 0 6.3cqw;height:6.7cqw
+}
+.tap-host .street .skybar .purse>span:first-child{min-width:17.5cqw}
+.tap-host .skybar .purse .item,.tap-host .skybar .purse .seal-value .treat{width:9.1cqw;top:-1.2cqw}
+.tap-host .skybar .gear{width:9.6cqw;flex:none}
+.tap-host .street .logo{width:min(66cqw,32.5cqh)}
+.tap-host .gamehead{grid-template-columns:auto minmax(0,1fr) auto;gap:1.6cqw;padding-left:3.7cqw;padding-right:var(--menu-zone)}
+.tap-host .gamehead>.orb:first-child{display:none}
+.tap-host .gamehead>.orb:last-child{grid-area:1/1}
+.tap-host .gamehead .gamename{grid-area:1/2}
+.tap-host .gamehead .gamename b{font-size:min(5.05cqw,3cqh)}
+.tap-host .gamehead .gamename small{font-size:min(2.95cqw,1.8cqh)}
+.tap-host .gamehead .timehud{grid-area:1/3;min-width:0;gap:1.1cqw}
+.tap-host .gamehead .dial{width:min(8.6cqw,5cqh)}
+.tap-host .readout b{font-size:min(6.1cqw,3.6cqh)}
+@container (max-width:360px){
+  .tap-host .gamehead .timehud .dial{display:none}
+  .tap-host .street .skybar .purse{gap:3cqw}
+}
+#game.loading #board{visibility:hidden}
+.prepare{position:absolute;inset:0;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.4cqh;
+  text-align:center;font-weight:800;color:#fff9d3;background:radial-gradient(ellipse,#114076db,#0b2345ef);
+  animation:prepare-in .15s ease .12s backwards}
+.prepare i{display:block;width:10cqw;height:10cqw;border-radius:50%;border:1.1cqw solid #a4e5fe50;border-top-color:#ffc137;border-right-color:#fff6c3;animation:prepare-turn .88s linear infinite}
+.prepare .under{color:#b9f5ff}
+@keyframes prepare-turn{to{rotate:360deg}}
+@keyframes prepare-in{from{opacity:0}}
